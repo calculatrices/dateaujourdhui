@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <base href="https://dateaujourdhui.net/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sitemap | Plan du site - Date aujourd'hui</title>
+  <meta name="description" content="Découvrez le plan complet de Date aujourd'hui. Accédez rapidement à toutes nos pages : calculateurs, jours fériés, outils de date.">
+  <meta name="keywords" content="sitemap, plan du site, navigation, liens, date aujourd'hui, calendrier, calculateur de date, jours fériés">
+  <link rel="canonical" href="https://dateaujourdhui.net/sitemap.html">
+  <style>
+    :root {
+      --primary: #1a237e;     /* Deeper blue */
+      --secondary: #3f51b5;   /* Rich indigo */
+      --accent: #ff4081;      /* Vibrant pink */
+      --light: #f5f5f5;       /* Lighter gray */
+  
+      /* Add new color variables */
+      --gradient-start: #1a237e;
+      --gradient-end: #3f51b5;
+      --text-primary: #2c3e50;
+      --card-shadow: rgba(0,0,0,0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--primary);
+      background-color: var(--light);
+    }
+
+    /* Header & Logo */
+    .header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      padding: 1rem;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: flex-start;
+    }
+
+    .logo svg {
+      width: 40px;
+      height: 40px;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Navigation */
+    .nav {
+      background: var(--light);
+      padding: 1rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr; 
+      gap: 2rem;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px var(--card-shadow);
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Sitemap specific styles */
+    .sitemap-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .sitemap-list li {
+      background: var(--light);
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .sitemap-list li:hover {
+      transform: translateY(-3px);
+    }
+
+    .sitemap-list li a {
+      display: block;
+      padding: 1rem;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: bold;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .sitemap-list li a:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background: #121212;
+      color: #fafafa;
+    }
+
+    body.dark-mode .card {
+      background: #1e1e1e;
+      color: #fafafa;
+    }
+
+    body.dark-mode .nav {
+      background: #1e1e1e;
+    }
+
+    body.dark-mode .nav-link {
+      color: #ffffff;
+    }
+
+    body.dark-mode .sitemap-list li {
+      background: #2a2a2a;
+    }
+
+    body.dark-mode .sitemap-list li a {
+      color: #fafafa;
+    }
+
+    body.dark-mode .sitemap-list li a:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    /* Dropdown Menu Styles */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: var(--primary);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--secondary);
+      color: white;
+      padding-left: 24px;
+    }
+
+    body.dark-mode .dropdown-content {
+      background: #2a2a2a;
+    }
+
+    body.dark-mode .dropdown-content a {
+      color: #ffffff;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-list {
+        display: none;
+        flex-direction: column;
+        width: 100%; /* Full width for mobile dropdown */
+        position: absolute;
+        top: 100%; /* Below the header */
+        left: 0;
+        background: var(--light); /* Match nav background */
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 1rem 0;
+      }
+
+      .nav-list.active {
+        display: flex;
+      }
+      
+      .nav-list li {
+          width: 100%;
+          text-align: center;
+      }
+
+      .nav-list li.dropdown {
+          width: 100%;
+      }
+
+      .nav-list .dropdown-content {
+          position: static; /* Allows content to flow naturally */
+          width: 100%;
+          box-shadow: none;
+          background: rgba(0,0,0,0.05); /* Slightly darker to differentiate from parent */
+          border-radius: 0;
+      }
+      
+      body.dark-mode .nav-list .dropdown-content {
+          background: rgba(255,255,255,0.05);
+      }
+
+      .header {
+        justify-content: space-between;
+        padding-right: 4rem;
+      }
+      .logo {
+        flex-grow: 1;
+        justify-content: center;
+      }
+
+      .sitemap-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="70" y2="50" stroke="white" stroke-width="5"/>
+      </svg>
+      <h1>Date aujourd'hui</h1>
+    </div>
+    <button class="menu-toggle">&#x2630;</button>
+  </header>
+
+  <nav class="nav">
+    <ul class="nav-list">
+      <li><a href="/" class="nav-link">Accueil</a></li>
+      <li class="dropdown">
+        <a href="/date-hier.html" class="nav-link">Date d'hier</a>
+        <div class="dropdown-content">
+          <a href="/calendrier.html">Calendrier</a>
+          <a href="/date-hier.html">Date d'hier</a>
+          <a href="/date-demain.html">Date de demain</a>
+          <a href="/heure-actuelle.html">Heure actuelle</a>
+          <a href="/jours-restants-annee.html">Jours restants dans l'année</a>
+          <a href="/jours-de-la-semaine.html">Jours de la semaine</a>
+          <a href="/jours-dans-un-mois.html">Jours dans un mois</a>
+          <a href="/numero-de-semaine.html">Numéro de semaine</a>
+          <a href="/prochaine-annee-bissextile.html">Prochaine année bissextile</a>
+          <a href="/horoscope-du-jour.html">Horoscope du jour</a>
+        
+        </div>
+        <li class="dropdown">
+        <a href="#" class="nav-link">Calculateur</a>
+        <div class="dropdown-content">
+          <a href="/calculateur-de-date.html">Calculateur de date</a>
+          <a href="/difference-entre-deux-dates.html">Différence entre deux dates</a>
+          <a href="/calculateur-d-age.html">Calculateur d'âge</a>
+          <a href="/compte-a-rebours.html">Compte à rebours</a>
+        </div>
+        
+         <li class="dropdown">
+        <a href="/fete-du-jour.html" class="nav-link">Fête du Jour</a>
+        <div class="dropdown-content">
+          <a href="/fete-et-saints-de-janvier.html">Fêtes et Saints de Janvier</a>
+          <a href="/fete-et-saints-de-fevrier.html">Fêtes et Saints de Février</a>
+          <a href="/fete-et-saints-de-mars.html">Fêtes et Saints de Mars</a>
+          <a href="/fete-et-saints-d-avril.html">Fêtes et Saints d'Avril</a>
+          <a href="/fete-et-saints-de-mai.html">Fete et saints de Mai</a>
+          <a href="/fete-et-saints-de-juin.html">Fete et saints de juin</a>
+          <a href="/fete-et-saints-de-juillet.html">Fete et saints de Juillet</a>
+          <a href="/fete-et-saints-de-octobre.html">Fete et saints de octobre</a>
+          <a href="fete-et-saints-de-septembre.html">Fete et saints de Septembre</a>
+          <a href="/fete-et-saints-de-novembre.html">Fete et saints de Novembre</a>
+          <a href="/fete-et-saints-de-decembre.html">Fete et saints de Decembre</a>
+        </div>
+        
+        <li class="dropdown">
+        <a href="/politique-de-confidentialite.html" class="nav-link">Politique de Confidentialité</a>
+        <div class="dropdown-content">
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </div>
+    </ul>
+  </nav>
+
+  <main class="main">
+    <div class="card">
+      <h2>Plan du site - Date aujourd'hui</h2>
+      <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-primary);">
+        Explorez toutes les sections de notre site pour trouver facilement l'information désirée.
+      </p>
+      
+      <ul class="sitemap-list">
+        <li><a href="https://dateaujourdhui.net/">Accueil - Date et heure actuelles</a></li>
+        <li><a href="https://dateaujourdhui.net/calculateur-d-age.html">Calculateur d'âge - Calculez votre âge</a></li>
+        <li><a href="https://dateaujourdhui.net/calculateur-de-date.html">Calculateur de date - Ajouter/soustraire des jours</a></li>
+        <li><a href="https://dateaujourdhui.net/calendrier-2025.html">Calendrier 2025 - Complet avec jours fériés</a></li>
+        <li><a href="https://dateaujourdhui.net/compte-a-rebours.html">Compte à rebours - Créez votre propre décompte</a></li>
+        <li><a href="https://dateaujourdhui.net/contact.html">Contact - Envoyez-nous un message</a></li>
+        <li><a href="https://dateaujourdhui.net/date-demain.html">Date de demain - Découvrez la date future</a></li>
+        <li><a href="https://dateaujourdhui.net/date-hier.html">Date d'hier - Retrouvez la date passée</a></li>
+        <li><a href="https://dateaujourdhui.net/difference-entre-deux-dates.html">Différence entre deux dates - Calculez la durée</a></li>
+        <li><a href="https://dateaujourdhui.net/dimanche-de-paques.html">Dimanche de Pâques - Date et signification</a></li>
+        <li><a href="https://dateaujourdhui.net/epiphanie.html">Épiphanie - Date de la Galette des Rois</a></li>
+        <li><a href="https://dateaujourdhui.net/fete-du-jour.html">Fête du Jour - Saint du jour</a></li>
+        <li><a href="https://dateaujourdhui.net/fete-et-saints-d-avril.html">Fêtes et Saints d'Avril - Saints quotidiens</a></li>
+        <li><a href="https://dateaujourdhui.net/fete-et-saints-de-aout.html">Fêtes et Saints d'Août - Saints quotidiens</a></li>
+        <li><a href="https://dateaujourdhui.net/fete-et-saints-de-decembre.html">Fêtes et Saints de Décembre - Saints quotidiens</a></li>
+        <li><a href="https://dateaujourdhui.net/fete-et-saints-de-fevrier.html">Fêtes et Saints de Février - Saints quotidiens</a></li>
+        <li><a href="https://dateaujourdhui.net/fete-et-saints-de-janvier.html">Fêtes et Saints de Janvier - Saints quotidiens</a></li>
+        <li><a href="https://dateaujourdhui.net/fete-et-saints-de-juin.html">Fêtes et Saints de Juin - Saints quotidiens</a></li>
+        <li><a href="https://dateaujourdhui.net/fete-et-saints-de-mai.html">Fêtes et Saints de Mai - Saints quotidiens</a></li>
+        <li><a href="https://dateaujourdhui.net/fete-et-saints-de-mars.html">Fêtes et Saints de Mars - Saints quotidiens</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle.html">Heure actuelle - Obtenez l'heure précise</a></li>
+        <li><a href="https://dateaujourdhui.net/horoscope-du-jour.html">Horoscope du jour - Votre prédiction quotidienne</a></li>
+        <li><a href="https://dateaujourdhui.net/jours-dans-un-mois.html">Jours dans un mois - Combien de jours ?</a></li>
+        <li><a href="https://dateaujourdhui.net/jours-de-la-semaine.html">Jours de la semaine - Noms et origines</a></li>
+        <li><a href="https://dateaujourdhui.net/jours-feries-france-2025.html">Jours fériés France 2025 - Liste complète</a></li>
+        <li><a href="https://dateaujourdhui.net/jours-restants-annee.html">Jours restants dans l'année - Compte à rebours</a></li>
+        <li><a href="https://dateaujourdhui.net/lundi-de-paques.html">Lundi de Pâques - Date et signification</a></li>
+        <li><a href="https://dateaujourdhui.net/mardi-gras.html">Mardi Gras - Date et traditions</a></li>
+        <li><a href="https://dateaujourdhui.net/numero-de-semaine.html">Numéro de semaine - Semaine ISO actuelle</a></li>
+        <li><a href="https://dateaujourdhui.net/paques.html">Pâques - Date et célébrations</a></li>
+        <li><a href="https://dateaujourdhui.net/politique-de-confidentialite.html">Politique de Confidentialité - Vos données</a></li>
+        <li><a href="https://dateaujourdhui.net/premier-de-l-an.html">Premier de l'An - Jour de l'An</a></li>
+        <li><a href="https://dateaujourdhui.net/prochaine-annee-bissextile.html">Prochaine année bissextile - Quand est le 29 février ?</a></li>
+        <li><a href="https://dateaujourdhui.net/saint-sylvestre.html">Saint-Sylvestre - Date du 31 décembre</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-abidjan.html">Heure actuelle pour Abidjan</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-allemagne.html">Heure actuelle pour l'Allemagne</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-arizona.html">Heure actuelle pour l'Arizona</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-californie.html">Heure actuelle pour la Californie</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-floride.html">Heure actuelle pour la Floride</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-las-vegas.html">Heure actuelle pour Las Vegas</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-new-york.html">Heure actuelle pour New York</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-paris.html">Heure actuelle pour Paris</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-san-francisco.html">Heure actuelle pour San Francisco</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-auckland.html">Heure actuelle pour Auckland</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-cameroun.html">Heure actuelle pour le Cameroun</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-guadeloupe.html">Heure actuelle pour la Guadeloupe</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-maroc.html">Heure actuelle pour le Maroc</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-miroir.html">Heure Actuelle Miroir</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-nouvelle-zelande.html">Heure actuelle pour la Nouvelle-Zélande</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-sydney.html">Heure actuelle pour Sydney</a></li>
+        <li><a href="https://dateaujourdhui.net/heure-actuelle-tunisie.html">Heure actuelle pour la Tunisie</a></li>        
+      </ul>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Date aujourd'hui. Tous droits réservés.</p>
+  <a href="https://whatistodaydate.com/" style="color: white;">Today Date</a> -
+  <a href="https://qdiaeshoy.com/" style="color: white;">Qué día es hoy</a> -
+  <a href="https://dateaujourdhui.net/sitemap.html" style="color: white;">Sitemap</a>
+  </footer>
+
+  <button class="dark-mode-toggle" id="darkModeToggle">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75zM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0zm11.394 5.834a.75.75 0 0 1-.082 1.06l-1.591 1.591a.75.75 0 1 1-1.06-1.06l1.591-1.591a.75.75 0 0 1 1.06.082z"/>
+    </svg>
+  </button>
+
+  <script>
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-list').classList.toggle('active');
+    });
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

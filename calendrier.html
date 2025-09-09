@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <base href="https://dateaujourdhui.net/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendrier Complet 2025 - Télécharger et Imprimer | Date aujourd'hui</title>
+  <meta name="description" content="Découvrez et téléchargez le calendrier complet de l'année 2025 avec les jours fériés. Un design attrayant pour votre planification personnelle et professionnelle.">
+  <meta name="keywords" content="calendrier 2025, télécharger calendrier, calendrier imprimable, jours fériés, planificateur annuel, calendrier annuel">
+  <link rel="canonical" href="https://dateaujourdhui.net/calendrier.html">
+  <style>
+    :root {
+      --primary: #1a237e;     /* Deeper blue */
+      --secondary: #3f51b5;   /* Rich indigo */
+      --accent: #ff4081;      /* Vibrant pink */
+      --light: #f5f5f5;       /* Lighter gray */
+  
+      /* Add new color variables */
+      --gradient-start: #1a237e;
+      --gradient-end: #3f51b5;
+      --text-primary: #2c3e50;
+      --card-shadow: rgba(0,0,0,0.12);
+      --holiday-color: #e74c3c; /* Red color for holidays */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--primary);
+      background-color: var(--light);
+    }
+
+    /* Header & Logo */
+    .header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      padding: 1rem;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: flex-start;
+    }
+
+    .logo svg {
+      width: 40px;
+      height: 40px;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Navigation */
+    .nav {
+      background: var(--light);
+      padding: 1rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr; 
+      gap: 2rem;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px var(--card-shadow);
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Calendar Specific Styles */
+    .calendar-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .month-calendar {
+      background: var(--light);
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 1rem;
+      text-align: center;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .month-calendar:hover {
+        transform: scale(1.02);
+    }
+
+    .month-calendar h3 {
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .month-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    .month-table th, .month-table td {
+      padding: 0.4rem;
+      text-align: center;
+      border: 1px solid #ddd;
+      font-size: 0.9rem;
+    }
+
+    .month-table th {
+      background: var(--primary);
+      color: white;
+      font-weight: normal;
+    }
+
+    .month-table td.holiday {
+      background-color: var(--holiday-color);
+      color: white;
+      font-weight: bold;
+      border-radius: 50%; /* Make holiday dates circular */
+      animation: pulse 1s infinite alternate;
+    }
+
+    .month-table td.weekend {
+        color: var(--accent); /* Highlight weekends */
+        font-weight: bold;
+    }
+
+    @keyframes pulse {
+        from { transform: scale(1); }
+        to { transform: scale(1.05); }
+    }
+
+    .download-button {
+      display: block;
+      width: fit-content;
+      margin: 2rem auto;
+      background: var(--accent);
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      text-decoration: none; /* For anchor tag buttons */
+    }
+
+    .download-button:hover {
+      background: #e91e63; /* Slightly darker pink */
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background: #121212;
+      color: #fafafa;
+    }
+
+    body.dark-mode .card {
+      background: #1e1e1e;
+      color: #fafafa;
+    }
+
+    body.dark-mode .nav {
+      background: #1e1e1e;
+    }
+
+    body.dark-mode .nav-link {
+      color: #ffffff;
+    }
+
+    body.dark-mode .month-calendar {
+      background: #2a2a2a;
+    }
+
+    body.dark-mode .month-calendar h3 {
+      color: var(--accent); /* Accent color for month titles in dark mode */
+    }
+
+    body.dark-mode .month-table th {
+      background: var(--secondary);
+      color: white;
+    }
+
+    body.dark-mode .month-table td {
+      border-color: #555;
+      color: #fafafa;
+    }
+
+    body.dark-mode .month-table td.holiday {
+      background-color: var(--holiday-color);
+      color: white;
+    }
+
+    body.dark-mode .month-table td.weekend {
+        color: var(--accent);
+    }
+
+    /* Dropdown Menu Styles */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: var(--primary);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--secondary);
+      color: white;
+      padding-left: 24px;
+    }
+
+    body.dark-mode .dropdown-content {
+      background: #2a2a2a;
+    }
+
+    body.dark-mode .dropdown-content a {
+      color: #ffffff;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-list {
+        display: none;
+        flex-direction: column;
+      }
+
+      .nav-list.active {
+        display: flex;
+      }
+
+      .header {
+        justify-content: space-between;
+        padding-right: 4rem;
+      }
+      .logo {
+        flex-grow: 1;
+        justify-content: center;
+      }
+
+      .calendar-container {
+        grid-template-columns: 1fr; /* Stack calendars vertically on small screens */
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.0.1/build/global/luxon.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="70" y2="50" stroke="white" stroke-width="5"/>
+      </svg>
+      <h1>Date aujourd'hui</h1>
+    </div>
+    <button class="menu-toggle">&#x2630;</button>
+  </header>
+
+  <nav class="nav">
+    <ul class="nav-list">
+      <li><a href="/" class="nav-link">Accueil</a></li>
+      <li class="dropdown">
+        <a href="/date-hier.html" class="nav-link">Date d'hier</a>
+        <div class="dropdown-content">
+          <a href="/calendrier.html">Calendrier</a>
+          <a href="/date-hier.html">Date d'hier</a>
+          <a href="/date-demain.html">Date de demain</a>
+          <a href="/heure-actuelle.html">Heure actuelle</a>
+          <a href="/jours-restants-annee.html">Jours restants dans l'année</a>
+          <a href="/jours-de-la-semaine.html">Jours de la semaine</a>
+          <a href="/jours-dans-un-mois.html">Jours dans un mois</a>
+          <a href="/numero-de-semaine.html">Numéro de semaine</a>
+          <a href="/prochaine-annee-bissextile.html">Prochaine année bissextile</a>
+          <a href="/horoscope-du-jour.html">Horoscope du jour</a>
+        
+        </div>
+        <li class="dropdown">
+        <a href="#" class="nav-link">Calculateur</a>
+        <div class="dropdown-content">
+          <a href="/calculateur-de-date.html">Calculateur de date</a>
+          <a href="/difference-entre-deux-dates.html">Différence entre deux dates</a>
+          <a href="/calculateur-d-age.html">Calculateur d'âge</a>
+          <a href="/compte-a-rebours.html">Compte à rebours</a>
+        </div>
+        
+         <li class="dropdown">
+        <a href="/fete-du-jour.html" class="nav-link">Fête du Jour</a>
+        <div class="dropdown-content">
+          <a href="/fete-et-saints-de-janvier.html">Fêtes et Saints de Janvier</a>
+          <a href="/fete-et-saints-de-fevrier.html">Fêtes et Saints de Février</a>
+          <a href="/fete-et-saints-de-mars.html">Fêtes et Saints de Mars</a>
+          <a href="/fete-et-saints-d-avril.html">Fêtes et Saints d'Avril</a>
+          <a href="/fete-et-saints-de-mai.html">Fete et saints de Mai</a>
+          <a href="/fete-et-saints-de-juin.html">Fete et saints de juin</a>
+          <a href="/fete-et-saints-de-juillet.html">Fete et saints de Juillet</a>
+          <a href="/fete-et-saints-de-octobre.html">Fete et saints de octobre</a>
+          <a href="fete-et-saints-de-septembre.html">Fete et saints de Septembre</a>
+          <a href="/fete-et-saints-de-novembre.html">Fete et saints de Novembre</a>
+          <a href="/fete-et-saints-de-decembre.html">Fete et saints de Decembre</a>
+        </div>
+        
+        <li class="dropdown">
+        <a href="/politique-de-confidentialite.html" class="nav-link">Politique de Confidentialité</a>
+        <div class="dropdown-content">
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </div>
+    </ul>
+  </nav>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6853916710171263"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6853916710171263"
+     data-ad-slot="2315431246"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+  <main class="main">
+    <div class="card">
+      <h2>Calendrier Annuel 2025</h2>
+      <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-primary);">Consultez le calendrier complet de l'année 2025 avec les jours fériés.</p>
+      
+      <div class="calendar-container" id="full-year-calendar">
+        <!-- Calendars for each month will be dynamically generated here -->
+      </div>
+
+      <button class="download-button" onclick="downloadCalendar()">Télécharger le Calendrier (PNG)</button>
+    </div>
+<script async="async" data-cfasync="false" src="//pl27053625.profitableratecpm.com/ca03ee985a4d78f1900494d73855f71b/invoke.js"></script>
+<div id="container-ca03ee985a4d78f1900494d73855f71b"></div>
+    <div class="card">
+      <h3>Votre Calendrier 2025 à portée de main</h3><br>
+      <p>Notre calendrier annuel vous permet d'organiser facilement toutes les informations relatives à l'année en cours. Il est conçu de manière à être très facile à utiliser et il vous permet de voir tous les mois de l'année en un coup d'œil, y compris les jours fériés. Par ailleurs, si vous planifiez des vacances, si vous avez un projet de travail ou si vous réfléchissez à l'organisation d'un événement, notre calendrier est un excellent moyen de rester organisé.</p><br>
+      <p>Chaque mois est présenté séparément, avec les jours de la semaine clairement indiqués. Les jours fériés sont magnifiquement mis en évidence pour vous aider à planifier la semaine et les jours fériés. De plus, notre fonction de téléchargement vous permet d'enregistrer le calendrier au format PNG, ce qui est idéal pour l'inclure dans votre liste.</p>
+<br>
+      <h3>Pourquoi utiliser notre Calendrier 2025 ?</h3>
+      <ul><br>
+        <li><strong>Vue d'ensemble Complète :</strong> Accédez à tous les mois de l'année sur une seule page.</li>
+        <li><strong>Jours Fériés Intégrés :</strong> Marquez rapidement les jours de travail et planifiez soigneusement vos longs week-ends.</li>
+        <li><strong>Design Attrayant :</strong> Un calendrier magnifiquement conçu et facile à lire.</li>
+        <li><strong>Téléchargement Facile :</strong> Enregistrez le calendrier sous forme d'image pour l'imprimer hors ligne.</li>
+        <li><strong>Planification Optimisée :</strong> Idéal pour les professionnels, les étudiants et les familles.</li>
+      </ul><br>
+      <p>L'utilisation d'un calendrier annuel présente de nombreux avantages pour le travail personnel ou l'organisation. Il vous permet de mieux gérer votre temps, d'augmenter votre productivité et de mieux vous organiser. Si vous souhaitez améliorer le calendrier pour mieux planifier une tâche ou activer des événements, vous pouvez l'utiliser.<br>
+Il vous donne une vue d'ensemble de l'année, vous aide à fixer des jalons et à suivre les progrès réalisés. Il peut même réduire le stress en limitant les précipitations de dernière minute et en créant un sentiment d'accomplissement. Dans l'ensemble, notre calendrier est une ressource essentielle pour une gestion efficace du temps, qui complète parfaitement nos autres dates pour vous aider à organiser votre année en douceur.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2024 Date aujourd'hui. Tous droits réservés.</p>
+  </footer>
+
+  <button class="dark-mode-toggle" id="darkModeToggle">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75zM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0zm11.394 5.834a.75.75 0 0 1-.082 1.06l-1.591 1.591a.75.75 0 1 1-1.06-1.06l1.591-1.591a.75.75 0 0 1 1.06.082z"/>
+    </svg>
+  </button>
+
+  <script>
+    function getFrenchHolidays(year) {
+      const { DateTime } = luxon;
+
+      // This is a common algorithm for Gregorian Easter
+      function getEasterDate(yr) {
+        const a = yr % 19;
+        const b = Math.floor(yr / 100);
+        const c = yr % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31);
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return DateTime.local(yr, month, day);
+      }
+
+      const easter = getEasterDate(year);
+      
+      return [
+        { name: "Jour de l'An", date: DateTime.local(year, 1, 1) },
+        { name: "Vendredi Saint (Alsace-Moselle uniquement)", date: easter.minus({ days: 2 }) },
+        { name: "Pâques (dimanche de Pâques)", date: easter },
+        { name: "Lundi de Pâques", date: easter.plus({ days: 1 }) },
+        { name: "Fête du Travail", date: DateTime.local(year, 5, 1) },
+        { name: "Victoire 1945", date: DateTime.local(year, 5, 8) },
+        { name: "Ascension", date: easter.plus({ days: 39 }) },
+        { name: "Lundi de Pentecôte", date: easter.plus({ days: 50 }) },
+        { name: "Fête Nationale (Bastille)", date: DateTime.local(year, 7, 14) },
+        { name: "Assomption", date: DateTime.local(year, 8, 15) },
+        { name: "Toussaint", date: DateTime.local(year, 11, 1) },
+        { name: "Armistice 1918", date: DateTime.local(year, 11, 11) },
+        { name: "Noël", date: DateTime.local(year, 12, 25) },
+        { name: "Saint Étienne (Alsace-Moselle uniquement)", date: DateTime.local(year, 12, 26) },
+      ].map(h => ({ name: h.name, date: h.date.toISODate() })); // Store dates as ISO strings for easy comparison
+    }
+
+    function generateFullYearCalendar(year) {
+      const fullYearCalendarDiv = document.getElementById('full-year-calendar');
+      fullYearCalendarDiv.innerHTML = ''; // Clear previous content
+
+      const holidays = getFrenchHolidays(year);
+
+      const monthNames = [
+        "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+        "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+      ];
+      const dayShortNames = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+
+      for (let month = 1; month <= 12; month++) {
+        const firstDayOfMonth = luxon.DateTime.local(year, month, 1);
+        const daysInMonth = firstDayOfMonth.daysInMonth;
+        const startWeekday = firstDayOfMonth.weekday; // 1 for Monday, 7 for Sunday (ISO standard)
+        
+        let calendarHTML = `<div class="month-calendar"><h3>${monthNames[month - 1]} ${year}</h3><table class="month-table"><thead><tr>`;
+        
+        // Adjust headers to start with Dimanche (Sunday) as per typical French calendars often
+        // display Sunday first, even though Luxon's weekday is ISO.
+        // Sunday (7), Monday (1), ..., Saturday (6)
+        const adjustedDayShortNames = [dayShortNames[6], ...dayShortNames.slice(0, 6)]; 
+        calendarHTML += adjustedDayShortNames.map(day => `<th>${day}</th>`).join('');
+        calendarHTML += `</tr></thead><tbody><tr>`;
+
+        // Fill leading empty cells. Luxon's `weekday` is ISO (1=Mon, 7=Sun).
+        // If Sunday is first day of week (index 0), then Sunday (7) maps to 0, Monday (1) to 1, etc.
+        let emptyCells = (startWeekday === 7) ? 0 : startWeekday; // If 1st day is Mon (1), need 0 empty cells if Sunday is start.
+        if (startWeekday === 7) emptyCells = 0; // If first day is Sunday (Luxon's 7), then 0 empty cells if starting week on Sunday.
+        else emptyCells = startWeekday; // If first day is Mon (1), need 1 empty cell before. Wait, if Sunday is 0-indexed...
+        
+        // Simpler way: find the index for first day of month if Sunday is index 0
+        let dayIndex = firstDayOfMonth.weekday % 7; // 0 for Sunday, 1 for Monday... 6 for Saturday
+        if (dayIndex === 0) dayIndex = 0; // If Sunday, keep as 0 (for start of row)
+        // For Luxon's weekday: 1=Mon, ..., 7=Sun.
+        // For a calendar starting Sunday (index 0):
+        // Mon (1) -> index 1
+        // Tue (2) -> index 2
+        // ...
+        // Sat (6) -> index 6
+        // Sun (7) -> index 0 (needs adjustment)
+        emptyCells = (firstDayOfMonth.weekday === 7) ? 0 : firstDayOfMonth.weekday; // This correctly sets offset if Sun is first column
+        
+        for (let i = 0; i < emptyCells; i++) {
+          calendarHTML += `<td></td>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const currentDay = luxon.DateTime.local(year, month, day);
+          const isWeekend = currentDay.weekday === 6 || currentDay.weekday === 7; // 6=Sat, 7=Sun
+          const isHoliday = holidays.some(h => h.date === currentDay.toISODate());
+
+          if ((day + emptyCells - 1) % 7 === 0 && day !== 1) { // Start a new row for each Sunday (assuming Sunday is first column)
+            calendarHTML += `</tr><tr>`;
+          }
+
+          let classes = [];
+          if (isHoliday) classes.push('holiday');
+          if (isWeekend) classes.push('weekend');
+          
+          calendarHTML += `<td class="${classes.join(' ')}">${day}</td>`;
+        }
+
+        // Fill trailing empty cells
+        const totalCells = daysInMonth + emptyCells;
+        const remainingCells = (7 - (totalCells % 7)) % 7;
+        for (let i = 0; i < remainingCells; i++) {
+          calendarHTML += `<td></td>`;
+        }
+
+        calendarHTML += `</tr></tbody></table></div>`;
+        fullYearCalendarDiv.innerHTML += calendarHTML;
+      }
+    }
+
+    function downloadCalendar() {
+      const mainContent = document.querySelector('.main');
+      const downloadButton = document.querySelector('.download-button');
+      
+      // Temporarily hide elements not meant for the screenshot
+      downloadButton.style.display = 'none'; 
+      // Ensure dark mode styles are applied if active for the screenshot
+      const isDarkMode = document.body.classList.contains('dark-mode');
+      if (isDarkMode) {
+        document.body.style.backgroundColor = '#121212';
+        document.body.style.color = '#fafafa';
+        document.querySelectorAll('.card').forEach(card => {
+          card.style.backgroundColor = '#1e1e1e';
+          card.style.color = '#fafafa';
+        });
+        document.querySelectorAll('.month-calendar').forEach(mc => {
+            mc.style.backgroundColor = '#2a2a2a';
+            mc.style.color = '#fafafa';
+        });
+        document.querySelectorAll('.month-calendar h3').forEach(h3 => {
+            h3.style.color = 'var(--accent)';
+        });
+        document.querySelectorAll('.month-table td').forEach(td => {
+            td.style.borderColor = '#555';
+            td.style.color = '#fafafa';
+        });
+        document.querySelectorAll('.month-table th').forEach(th => {
+            th.style.backgroundColor = 'var(--secondary)';
+            th.style.color = 'white';
+        });
+        document.querySelectorAll('.month-table td.holiday').forEach(td => {
+            td.style.backgroundColor = 'var(--holiday-color)';
+            td.style.color = 'white';
+        });
+      }
+
+      html2canvas(mainContent, { 
+        scale: 2, // Increase scale for better resolution
+        logging: true,
+        useCORS: true, // If any assets are from other domains
+        backgroundColor: document.body.style.backgroundColor || null // Capture current background
+      }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'calendrier-2025.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        
+        // Restore elements and styles after screenshot
+        downloadButton.style.display = 'block';
+        if (isDarkMode) {
+          document.body.style.backgroundColor = ''; // Revert to CSS
+          document.body.style.color = '';
+          document.querySelectorAll('.card').forEach(card => {
+            card.style.backgroundColor = '';
+            card.style.color = '';
+          });
+          document.querySelectorAll('.month-calendar').forEach(mc => {
+            mc.style.backgroundColor = '';
+            mc.style.color = '';
+          });
+          document.querySelectorAll('.month-calendar h3').forEach(h3 => {
+            h3.style.color = '';
+          });
+          document.querySelectorAll('.month-table td').forEach(td => {
+            td.style.borderColor = '';
+            td.style.color = '';
+          });
+          document.querySelectorAll('.month-table th').forEach(th => {
+            th.style.backgroundColor = '';
+            th.style.color = '';
+          });
+          document.querySelectorAll('.month-table td.holiday').forEach(td => {
+            td.style.backgroundColor = '';
+            td.style.color = '';
+          });
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      generateFullYearCalendar(2025); // Generate calendar for 2025
+    });
+
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-list').classList.toggle('active');
+    });
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

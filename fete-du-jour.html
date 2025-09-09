@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-6853916710171263">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6853916710171263"
+     crossorigin="anonymous"></script>
+  <base href="https://dateaujourdhui.net/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fête du Jour en France - Jours Fériés et Événements Nationaux</title>
+  <meta name="description" content="Découvrez les fêtes du jour, les jours fériés et les événements nationaux en France pour chaque mois. Informez-vous sur les célébrations et commémorations.">
+  <meta name="keywords" content="fête du jour, jours fériés, france, événements nationaux, fêtes religieuses, commémorations, calendrier des fêtes">
+  <link rel="canonical" href="https://dateaujourdhui.net/fete-du-jour.html">
+  <style>
+    :root {
+      --primary: #1a237e;     /* Deeper blue */
+      --secondary: #3f51b5;   /* Rich indigo */
+      --accent: #ff4081;      /* Vibrant pink */
+      --light: #f5f5f5;       /* Lighter gray */
+  
+      /* Add new color variables */
+      --gradient-start: #1a237e;
+      --gradient-end: #3f51b5;
+      --text-primary: #2c3e50;
+      --card-shadow: rgba(0,0,0,0.12);
+      --holiday-color: #e74c3c; /* Red color for holidays */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--primary);
+      background-color: var(--light);
+    }
+
+    /* Header & Logo */
+    .header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      padding: 1rem;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: flex-start;
+    }
+
+    .logo svg {
+      width: 40px;
+      height: 40px;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Navigation */
+    .nav {
+      background: var(--light);
+      padding: 1rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr; 
+      gap: 2rem;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px var(--card-shadow);
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .month-holiday-section {
+      background: var(--light);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .month-holiday-section h3 {
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .month-holiday-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .month-holiday-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem;
+      border-bottom: 1px dashed rgba(0,0,0,0.1);
+    }
+
+    .month-holiday-list li:last-child {
+      border-bottom: none;
+    }
+
+    .holiday-name-fete {
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .holiday-date-fete {
+      background: var(--holiday-color);
+      color: white;
+      padding: 0.3rem 0.6rem;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background: #121212;
+      color: #fafafa;
+    }
+
+    body.dark-mode .card {
+      background: #1e1e1e;
+      color: #fafafa;
+    }
+
+    body.dark-mode .nav {
+      background: #1e1e1e;
+    }
+
+    body.dark-mode .nav-link {
+      color: #ffffff;
+    }
+
+    body.dark-mode .month-holiday-section {
+      background: #2a2a2a;
+    }
+
+    body.dark-mode .month-holiday-section h3 {
+      color: var(--accent);
+    }
+
+    body.dark-mode .month-holiday-list li {
+      border-bottom-color: rgba(255,255,255,0.1);
+    }
+
+    body.dark-mode .holiday-name-fete {
+      color: #fafafa;
+    }
+
+    body.dark-mode .holiday-date-fete {
+      background: var(--holiday-color);
+      color: white;
+    }
+
+    /* Dropdown Menu Styles */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: var(--primary);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--secondary);
+      color: white;
+      padding-left: 24px;
+    }
+
+    body.dark-mode .dropdown-content {
+      background: #2a2a2a;
+    }
+
+    body.dark-mode .dropdown-content a {
+      color: #ffffff;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-list {
+        display: none;
+        flex-direction: column;
+      }
+
+      .nav-list.active {
+        display: flex;
+      }
+
+      .header {
+        justify-content: space-between;
+        padding-right: 4rem;
+      }
+      .logo {
+        flex-grow: 1;
+        justify-content: center;
+      }
+
+      .month-holiday-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .holiday-date-fete {
+        margin-bottom: 0.5rem;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.0.1/build/global/luxon.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="70" y2="50" stroke="white" stroke-width="5"/>
+      </svg>
+      <h1>Date aujourd'hui</h1>
+    </div>
+    <button class="menu-toggle">&#x2630;</button>
+  </header>
+
+  <nav class="nav">
+    <ul class="nav-list">
+      <li><a href="/" class="nav-link">Accueil</a></li>
+      <li class="dropdown">
+        <a href="/date-hier.html" class="nav-link">Date d'hier</a>
+        <div class="dropdown-content">
+          <a href="/calendrier.html">Calendrier</a>
+          <a href="/date-hier.html">Date d'hier</a>
+          <a href="/date-demain.html">Date de demain</a>
+          <a href="/heure-actuelle.html">Heure actuelle</a>
+          <a href="/jours-restants-annee.html">Jours restants dans l'année</a>
+          <a href="/jours-de-la-semaine.html">Jours de la semaine</a>
+          <a href="/jours-dans-un-mois.html">Jours dans un mois</a>
+          <a href="/numero-de-semaine.html">Numéro de semaine</a>
+          <a href="/prochaine-annee-bissextile.html">Prochaine année bissextile</a>
+          <a href="/horoscope-du-jour.html">Horoscope du jour</a>
+        
+        </div>
+        <li class="dropdown">
+        <a href="#" class="nav-link">Calculateur</a>
+        <div class="dropdown-content">
+          <a href="/calculateur-de-date.html">Calculateur de date</a>
+          <a href="/difference-entre-deux-dates.html">Différence entre deux dates</a>
+          <a href="/calculateur-d-age.html">Calculateur d'âge</a>
+          <a href="/compte-a-rebours.html">Compte à rebours</a>
+        </div>
+        
+         <li class="dropdown">
+        <a href="/fete-du-jour.html" class="nav-link">Fête du Jour</a>
+        <div class="dropdown-content">
+          <a href="/fete-et-saints-de-janvier.html">Fêtes et Saints de Janvier</a>
+          <a href="/fete-et-saints-de-fevrier.html">Fêtes et Saints de Février</a>
+          <a href="/fete-et-saints-de-mars.html">Fêtes et Saints de Mars</a>
+          <a href="/fete-et-saints-d-avril.html">Fêtes et Saints d'Avril</a>
+          <a href="/fete-et-saints-de-mai.html">Fete et saints de Mai</a>
+          <a href="/fete-et-saints-de-juin.html">Fete et saints de juin</a>
+          <a href="/fete-et-saints-de-juillet.html">Fete et saints de Juillet</a>
+          <a href="/fete-et-saints-de-octobre.html">Fete et saints de octobre</a>
+          <a href="fete-et-saints-de-septembre.html">Fete et saints de Septembre</a>
+          <a href="/fete-et-saints-de-novembre.html">Fete et saints de Novembre</a>
+          <a href="/fete-et-saints-de-decembre.html">Fete et saints de Decembre</a>
+        </div>
+        
+        <li class="dropdown">
+        <a href="/politique-de-confidentialite.html" class="nav-link">Politique de Confidentialité</a>
+        <div class="dropdown-content">
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </div>
+    </ul>
+  </nav>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6853916710171263"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6853916710171263"
+     data-ad-slot="2315431246"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+  <main class="main">
+    
+    <div class="card">
+      <h2 style="text-align: center; color: var(--secondary); margin-bottom: 1.5rem;">Fête du Jour en France - Année 2025</h2>
+      <div id="monthly-holidays-container">
+        <!-- Monthly holidays will be displayed here by JavaScript -->
+      </div>
+    </div>
+<script async="async" data-cfasync="false" src="//pl27053625.profitableratecpm.com/ca03ee985a4d78f1900494d73855f71b/invoke.js"></script>
+<div id="container-ca03ee985a4d78f1900494d73855f71b"></div>
+    <div class="card">
+      <h3>Qu'est-ce que la Fête du Jour ?</h3><br>
+      <p>Les fêtes ne désignent pas seulement les jours fériés, mais aussi les fêtes religieuses, les saints du calendrier et, parfois, des événements culturels nationaux moins connus. Elles sont une façon de célébrer ou de se souvenir de dates précises tout au long de l'année.</p><br>
+      <p>Le calendrier français est riche en traditions. Outre les 11 fêtes nationales, chaque jour, selon le calendrier liturgique catholique, peut être combiné avec plusieurs jours, ce qui est encore très populaire dans la culture nationale pour nommer les personnes et assurer le temps.</p><br>
+
+      <h3>Pourquoi consulter la Fête du Jour ?</h3>
+      <ul><br>
+        <li><strong>Culture Générale :</strong> Pour connaître les événements et les traditions associés à chaque date.</li>
+        <li><strong>Onomastique :</strong> Découvrez quelle(s) première(s) coutume(s) est (sont) célébrée(s) chaque jour.</li>
+        <li><strong>Planification Sociale :</strong> Pour les occasions à célébrer.</li>
+        <li><strong>Curiosité :</strong> Pour une touche quotidienne d'informations sur le calendrier.</li>
+      </ul><br>
+      <p>Si vous utilisez cette page, vous obtiendrez une vue mensuelle des fêtes et événements importants en France en 2025, qui complète nos outils de date et d'heure.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Date aujourd'hui. Tous droits réservés.</p>
+  </footer>
+
+  <button class="dark-mode-toggle" id="darkModeToggle">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75zM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0zm11.394 5.834a.75.75 0 0 1-.082 1.06l-1.591 1.591a.75.75 0 1 1-1.06-1.06l1.591-1.591a.75.75 0 0 1 1.06.082z"/>
+    </svg>
+  </button>
+
+  <script>
+    function getFrenchHolidays(year) {
+      const { DateTime } = luxon;
+
+      // This is a common algorithm for Gregorian Easter
+      function getEasterDate(yr) {
+        const a = yr % 19;
+        const b = Math.floor(yr / 100);
+        const c = yr % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31);
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return DateTime.local(yr, month, day);
+      }
+
+      const easter = getEasterDate(year);
+      
+      return [
+        { name: "Premier de l'An", date: DateTime.local(year, 1, 1) },
+        // Dates from https://www.calendrier.best/jours-feries/2025/france
+        // Onomastique (fête des prénoms) are very numerous, so we'll just include a few prominent ones or general themes.
+        // For 'Fête du Jour', we might also include some non-official but widely recognized dates.
+        { name: "Épiphanie", date: DateTime.local(year, 1, 6) }, // Not a public holiday, but a significant date
+        { name: "Saint-Valentin", date: DateTime.local(year, 2, 14) }, // Not a public holiday, but cultural
+        { name: "Mardi Gras", date: DateTime.local(year, 3, 4) }, // Mobile feast, before Ash Wednesday
+        { name: "Pâques", date: easter },
+        { name: "Dimanche de Pâques", date: easter },
+        { name: "Lundi de Pâques", date: easter.plus({ days: 1 }) },
+        { name: "Fête du Travail", date: DateTime.local(year, 5, 1) },
+        { name: "Victoire 1945", date: DateTime.local(year, 5, 8) },
+        { name: "Ascension", date: easter.plus({ days: 39 }) },
+        { name: "Pentecôte", date: easter.plus({ days: 49 }) }, // Pentecost Sunday
+        { name: "Dimanche de Pentecôte", date: easter.plus({ days: 49 }) },
+        { name: "Lundi de Pentecôte", date: easter.plus({ days: 50 }) },
+        { name: "Fête Nationale (Bastille)", date: DateTime.local(year, 7, 14) },
+        { name: "Assomption", date: DateTime.local(year, 8, 15) },
+        { name: "Toussaint", date: DateTime.local(year, 11, 1) },
+        { name: "Armistice 1918", date: DateTime.local(year, 11, 11) },
+        { name: "Noël", date: DateTime.local(year, 12, 25) },
+        { name: "Saint-Sylvestre", date: DateTime.local(year, 12, 31) },
+      ].sort((a, b) => a.date.toMillis() - b.date.toMillis()); // Sort by date
+    }
+
+    function displayMonthlyHolidays() {
+      const year = 2025; // As per user request
+      const allHolidays = getFrenchHolidays(year);
+      const container = document.getElementById('monthly-holidays-container');
+      container.innerHTML = ''; // Clear previous content
+
+      const monthNames = [
+        "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+        "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+      ];
+
+      for (let i = 0; i < 12; i++) {
+        const monthNumber = i + 1;
+        const holidaysInMonth = allHolidays.filter(h => h.date.month === monthNumber);
+
+        if (holidaysInMonth.length > 0) {
+          let monthSectionHtml = `
+            <div class="month-holiday-section">
+              <h3>Fêtes et Événements de ${monthNames[i]} ${year}</h3>
+              <ul class="month-holiday-list">
+          `;
+          holidaysInMonth.forEach(holiday => {
+            const formattedDate = holiday.date.setLocale('fr').toFormat('dd MMMM (EEEE)');
+            monthSectionHtml += `
+              <li>
+                <span class="holiday-name-fete">${holiday.name}</span>
+                <span class="holiday-date-fete">${formattedDate}</span>
+              </li>
+            `;
+          });
+          monthSectionHtml += `</ul></div>`;
+          container.innerHTML += monthSectionHtml;
+        }
+      }
+
+      if (container.innerHTML === '') {
+        container.innerHTML = '<p style="text-align: center; color: var(--text-primary);">Aucune fête ou événement majeur trouvé pour l\'année 2025.</p>';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      displayMonthlyHolidays();
+    });
+
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-list').classList.toggle('active');
+    });
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

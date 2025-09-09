@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <base href="https://dateaujourdhui.net/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combien de jours y a-t-il dans un mois ? - Date aujourd'hui</title>
+  <meta name="description" content="Découvrez le nombre de jours exact dans chaque mois de l'année, y compris les spécificités des années bissextiles. Apprenez tout sur le calendrier mensuel.">
+  <meta name="keywords" content="jours dans un mois, combien de jours par mois, calendrier mensuel, jours de chaque mois, année bissextile">
+  <link rel="canonical" href="https://dateaujourdhui.net/jours-dans-un-mois.html">
+  <style>
+    :root {
+      --primary: #1a237e;     /* Deeper blue */
+      --secondary: #3f51b5;   /* Rich indigo */
+      --accent: #ff4081;      /* Vibrant pink */
+      --light: #f5f5f5;       /* Lighter gray */
+  
+      /* Add new color variables */
+      --gradient-start: #1a237e;
+      --gradient-end: #3f51b5;
+      --text-primary: #2c3e50;
+      --card-shadow: rgba(0,0,0,0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--primary);
+      background-color: var(--light);
+    }
+
+    /* Header & Logo */
+    .header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      padding: 1rem;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: flex-start;
+    }
+
+    .logo svg {
+      width: 40px;
+      height: 40px;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Navigation */
+    .nav {
+      background: var(--light);
+      padding: 1rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr; 
+      gap: 2rem;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px var(--card-shadow);
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .month-days-info {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+    }
+
+    .month-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .month-list li {
+      background: var(--light);
+      padding: 1rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      color: var(--primary);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .month-list li:hover {
+      background: var(--secondary);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .month-list li strong {
+      font-size: 1.3rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background: #121212;
+      color: #fafafa;
+    }
+
+    body.dark-mode .card {
+      background: #1e1e1e;
+      color: #fafafa;
+    }
+
+    body.dark-mode .nav {
+      background: #1e1e1e;
+    }
+
+    body.dark-mode .nav-link {
+      color: #ffffff;
+    }
+
+    body.dark-mode .month-list li {
+      background: #2a2a2a;
+      color: #fafafa;
+    }
+
+    body.dark-mode .month-list li:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    /* Dropdown Menu Styles */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: var(--primary);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--secondary);
+      color: white;
+      padding-left: 24px;
+    }
+
+    body.dark-mode .dropdown-content {
+      background: #2a2a2a;
+    }
+
+    body.dark-mode .dropdown-content a {
+      color: #ffffff;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-list {
+        display: none;
+        flex-direction: column;
+      }
+
+      .nav-list.active {
+        display: flex;
+      }
+
+      .header {
+        justify-content: space-between;
+        padding-right: 4rem;
+      }
+      .logo {
+        flex-grow: 1;
+        justify-content: center;
+      }
+
+      .month-list {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.0.1/build/global/luxon.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="70" y2="50" stroke="white" stroke-width="5"/>
+      </svg>
+      <h1>Date aujourd'hui</h1>
+    </div>
+    <button class="menu-toggle">&#x2630;</button>
+  </header>
+
+ <nav class="nav">
+    <ul class="nav-list">
+      <li><a href="/" class="nav-link">Accueil</a></li>
+      <li class="dropdown">
+        <a href="/date-hier.html" class="nav-link">Date d'hier</a>
+        <div class="dropdown-content">
+          <a href="/calendrier.html">Calendrier</a>
+          <a href="/date-hier.html">Date d'hier</a>
+          <a href="/date-demain.html">Date de demain</a>
+          <a href="/heure-actuelle.html">Heure actuelle</a>
+          <a href="/jours-restants-annee.html">Jours restants dans l'année</a>
+          <a href="/jours-de-la-semaine.html">Jours de la semaine</a>
+          <a href="/jours-dans-un-mois.html">Jours dans un mois</a>
+          <a href="/numero-de-semaine.html">Numéro de semaine</a>
+          <a href="/prochaine-annee-bissextile.html">Prochaine année bissextile</a>
+          <a href="/horoscope-du-jour.html">Horoscope du jour</a>
+        
+        </div>
+        <li class="dropdown">
+        <a href="#" class="nav-link">Calculateur</a>
+        <div class="dropdown-content">
+          <a href="/calculateur-de-date.html">Calculateur de date</a>
+          <a href="/difference-entre-deux-dates.html">Différence entre deux dates</a>
+          <a href="/calculateur-d-age.html">Calculateur d'âge</a>
+          <a href="/compte-a-rebours.html">Compte à rebours</a>
+        </div>
+        
+         <li class="dropdown">
+        <a href="/fete-du-jour.html" class="nav-link">Fête du Jour</a>
+        <div class="dropdown-content">
+          <a href="/fete-et-saints-de-janvier.html">Fêtes et Saints de Janvier</a>
+          <a href="/fete-et-saints-de-fevrier.html">Fêtes et Saints de Février</a>
+          <a href="/fete-et-saints-de-mars.html">Fêtes et Saints de Mars</a>
+          <a href="/fete-et-saints-d-avril.html">Fêtes et Saints d'Avril</a>
+          <a href="/fete-et-saints-de-mai.html">Fete et saints de Mai</a>
+          <a href="/fete-et-saints-de-juin.html">Fete et saints de juin</a>
+          <a href="/fete-et-saints-de-juillet.html">Fete et saints de Juillet</a>
+          <a href="/fete-et-saints-de-octobre.html">Fete et saints de octobre</a>
+          <a href="fete-et-saints-de-septembre.html">Fete et saints de Septembre</a>
+          <a href="/fete-et-saints-de-novembre.html">Fete et saints de Novembre</a>
+          <a href="/fete-et-saints-de-decembre.html">Fete et saints de Decembre</a>
+        </div>
+        
+        <li class="dropdown">
+        <a href="/politique-de-confidentialite.html" class="nav-link">Politique de Confidentialité</a>
+        <div class="dropdown-content">
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </div>
+    </ul>
+  </nav>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6853916710171263"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6853916710171263"
+     data-ad-slot="2315431246"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+  <main class="main">
+    <div class="card">
+      <h2>Combien de jours y a-t-il dans un mois ?</h2>
+      <div class="month-days-info" id="month-days-info"></div>
+      <p style="text-align: center; font-size: 1.1rem; color: var(--text-primary);">Sélectionnez un mois pour voir le nombre de jours.</p>
+
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <label for="month-select" style="font-weight: bold; margin-right: 0.5rem;">Choisir un mois :</label>
+        <select id="month-select" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; font-size: 1rem;">
+          <option value="1">Janvier</option>
+          <option value="2">Février</option>
+          <option value="3">Mars</option>
+          <option value="4">Avril</option>
+          <option value="5">Mai</option>
+          <option value="6">Juin</option>
+          <option value="7">Juillet</option>
+          <option value="8">Août</option>
+          <option value="9">Septembre</option>
+          <option value="10">Octobre</option>
+          <option value="11">Novembre</option>
+          <option value="12">Décembre</option>
+        </select>
+        <input type="number" id="year-input" value="2024" min="1" max="9999" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; font-size: 1rem; margin-left: 0.5rem; width: 80px;">
+      </div>
+
+      <ul class="month-list" id="month-list-display" style="margin-top: 2rem;">
+        <!-- Monthly data will be inserted here by JavaScript -->
+      </ul>
+    </div>
+<script async="async" data-cfasync="false" src="//pl27053625.profitableratecpm.com/ca03ee985a4d78f1900494d73855f71b/invoke.js"></script>
+<div id="container-ca03ee985a4d78f1900494d73855f71b"></div>
+    <div class="card">
+      <h3>Le Calendrier Mensuel Expliqué</h3><br>
+      <p>Le calendrier grégorien, utilisé dans presque tous les pays du monde, divise l'année en 12 mois, chacun ayant un nombre fixe de jours. Ces mois comptent généralement 30 ou 31 jours, à l'exception notable du mois de février. Il est essentiel de comprendre cette variation pour planifier et organiser des événements personnels ou des échéances importantes.</p><br>
+      <p>Notre outil vous permettra de vérifier rapidement le nombre de jours de n'importe quel mois de n'importe quelle année. Il est particulièrement utile pour les mois exceptionnels, qui varient de 28 à 29 jours lors des années bissextiles. Comme on le sait, une année bissextile se produit tous les quatre ans, et un jour supplémentaire est ajouté au mois de février pour synchroniser le calendrier avec l'année solaire.</p><br>
+      <h3>Pourquoi est-il important de connaître les jours par mois ?</h3>
+      <ul><br>
+        <li><strong>Planification précise :</strong> Indispensable pour la gestion de projets, le calcul des délais pour les événements importants et les réservations de voyage.</li>
+        <li><strong>Comptabilité et finance :</strong> Important pour les cycles de facturation, la paie et les échéances fiscales.</li>
+        <li><strong>Éducation :</strong> Un moyen facile de comprendre le fonctionnement des calendriers.</li>
+        <li><strong>Événements :</strong> Permet de s'assurer que les dates et les durées des événements sont correctement établies.</li>
+        <li><strong>Développement de logiciels :</strong> Important pour les applications qui nécessitent des calculs de date précis.</li>
+      </ul><br>
+      <p>Que vous soyez étudiant, travailleur ou simplement curieux, il vous fournira des informations fiables pour calculer le nombre de jours d'un mois. Il complète parfaitement nos autres outils temporels tels que "Date du jour" et "Jours restants de l'année".</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Date aujourd'hui. Tous droits réservés.</p>
+  </footer>
+
+  <button class="dark-mode-toggle" id="darkModeToggle">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 1 1-1.5 0V3a.75.75 0 0 1 .75-.75zM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0zm11.394 5.834a.75.75 0 0 1-.082 1.06l-1.591 1.591a.75.75 0 1 1-1.06-1.06l1.591-1.591a.75.75 0 0 1 1.06.082z"/>
+    </svg>
+  </button>
+
+  <script>
+    function updateDaysInMonth() {
+      const monthSelect = document.getElementById('month-select');
+      const yearInput = document.getElementById('year-input');
+      const monthDaysInfo = document.getElementById('month-days-info');
+      const monthListDisplay = document.getElementById('month-list-display');
+
+      const selectedMonth = parseInt(monthSelect.value);
+      const selectedYear = parseInt(yearInput.value);
+
+      if (isNaN(selectedYear) || selectedYear < 1) {
+        monthDaysInfo.textContent = "Veuillez entrer une année valide.";
+        monthListDisplay.innerHTML = '';
+        return;
+      }
+
+      const dt = luxon.DateTime.local(selectedYear, selectedMonth, 1);
+      const daysInMonth = dt.daysInMonth;
+      const monthName = dt.setLocale('fr').toFormat('LLLL');
+
+      monthDaysInfo.textContent = `Le mois de ${monthName} ${selectedYear} a ${daysInMonth} jours.`;
+
+      // Populate the full list for context
+      const monthsData = [];
+      for (let i = 1; i <= 12; i++) {
+        const monthDt = luxon.DateTime.local(selectedYear, i, 1);
+        const name = monthDt.setLocale('fr').toFormat('LLLL');
+        const days = monthDt.daysInMonth;
+        monthsData.push({ name, days });
+      }
+
+      monthListDisplay.innerHTML = monthsData.map(month => `
+        <li>
+          <span>${month.name}</span>
+          <strong>${month.days} jours</strong>
+        </li>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set default selected month to current month
+      const now = luxon.DateTime.local();
+      document.getElementById('month-select').value = now.month;
+      document.getElementById('year-input').value = now.year;
+      
+      updateDaysInMonth();
+
+      document.getElementById('month-select').addEventListener('change', updateDaysInMonth);
+      document.getElementById('year-input').addEventListener('input', updateDaysInMonth);
+    });
+
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-list').classList.toggle('active');
+    });
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

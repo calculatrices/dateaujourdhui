@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <base href="https://dateaujourdhui.net/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jours Fériés en France 2025 - Calendrier Officiel et Célébrations</title>
+  <meta name="description" content="Découvrez la liste complète des jours fériés officiels et des dates importantes en France pour l'année 2025. Planifiez vos congés, événements et comprenez les traditions associées à chaque fête.">
+  <meta name="keywords" content="jours fériés 2025, jours fériés france, calendrier 2025, jours chômés, fêtes légales, congés 2025, fêtes religieuses, fêtes nationales">
+  <link rel="canonical" href="https://dateaujourdhui.net/jours-feries-france-2025.html">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Jours Fériés en France 2025",
+      "description": "Liste complète et explications des jours fériés et célébrations importantes en France pour l'année 2025.",
+      "url": "https://dateaujourdhui.net/jours-feries-france-2025.html"
+    }
+  </script>
+  <style>
+    :root {
+      --primary: #1a237e;     /* Deeper blue */
+      --secondary: #3f51b5;   /* Rich indigo */
+      --accent: #ff4081;      /* Vibrant pink */
+      --light: #f5f5f5;       /* Lighter gray */
+  
+      /* Add new color variables */
+      --gradient-start: #1a237e;
+      --gradient-end: #3f51b5;
+      --text-primary: #2c3e50;
+      --card-shadow: rgba(0,0,0,0.12);
+      --holiday-color: #e74c3c; /* Red color for holidays */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--primary);
+      background-color: var(--light);
+    }
+
+    /* Header & Logo */
+    .header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      padding: 1rem;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: flex-start;
+    }
+
+    .logo svg {
+      width: 40px;
+      height: 40px;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Navigation */
+    .nav {
+      background: var(--light);
+      padding: 1rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr; 
+      gap: 2rem;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px var(--card-shadow);
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .holidays-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .holidays-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: var(--light);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .holidays-list li:hover {
+      transform: translateX(10px);
+    }
+
+    .holiday-date {
+      background: var(--holiday-color); /* Red background for holiday date */
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .holiday-name {
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .holiday-reason {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-left: 1rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background: #121212;
+      color: #fafafa;
+    }
+
+    body.dark-mode .card {
+      background: #1e1e1e;
+      color: #fafafa;
+    }
+
+    body.dark-mode .nav {
+      background: #1e1e1e;
+    }
+
+    body.dark-mode .nav-link {
+      color: #ffffff;
+    }
+
+    body.dark-mode .holidays-list li {
+      background: #2a2a2a;
+      color: #fafafa;
+    }
+    
+    body.dark-mode .holiday-name {
+      color: #fafafa;
+    }
+
+    body.dark-mode .holiday-reason {
+      color: #ccc;
+    }
+
+    body.dark-mode .holiday-date {
+      background: var(--holiday-color); /* Still red in dark mode */
+    }
+
+    /* Dropdown Menu Styles */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: var(--primary);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--secondary);
+      color: white;
+      padding-left: 24px;
+    }
+
+    body.dark-mode .dropdown-content {
+      background: #2a2a2a;
+    }
+
+    body.dark-mode .dropdown-content a {
+      color: #ffffff;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-list {
+        display: none;
+        flex-direction: column;
+      }
+
+      .nav-list.active {
+        display: flex;
+      }
+
+      .header {
+        justify-content: space-between;
+        padding-right: 4rem;
+      }
+      .logo {
+        flex-grow: 1;
+        justify-content: center;
+      }
+
+      .holidays-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .holiday-date {
+        margin-bottom: 0.5rem;
+      }
+
+      .holiday-reason {
+        margin-left: 0;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.0.1/build/global/luxon.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="70" y2="50" stroke="white" stroke-width="5"/>
+      </svg>
+      <h1>Date aujourd'hui</h1>
+    </div>
+    <button class="menu-toggle">&#x2630;</button>
+  </header>
+
+<nav class="nav">
+    <ul class="nav-list">
+      <li><a href="/" class="nav-link">Accueil</a></li>
+      <li class="dropdown">
+        <a href="/date-hier.html" class="nav-link">Date d'hier</a>
+        <div class="dropdown-content">
+          <a href="/calendrier.html">Calendrier</a>
+          <a href="/date-hier.html">Date d'hier</a>
+          <a href="/date-demain.html">Date de demain</a>
+          <a href="/heure-actuelle.html">Heure actuelle</a>
+          <a href="/jours-restants-annee.html">Jours restants dans l'année</a>
+          <a href="/jours-de-la-semaine.html">Jours de la semaine</a>
+          <a href="/jours-dans-un-mois.html">Jours dans un mois</a>
+          <a href="/numero-de-semaine.html">Numéro de semaine</a>
+          <a href="/prochaine-annee-bissextile.html">Prochaine année bissextile</a>
+          <a href="/horoscope-du-jour.html">Horoscope du jour</a>
+        
+        </div>
+        <li class="dropdown">
+        <a href="#" class="nav-link">Calculateur</a>
+        <div class="dropdown-content">
+          <a href="/calculateur-de-date.html">Calculateur de date</a>
+          <a href="/difference-entre-deux-dates.html">Différence entre deux dates</a>
+          <a href="/calculateur-d-age.html">Calculateur d'âge</a>
+          <a href="/compte-a-rebours.html">Compte à rebours</a>
+        </div>
+        
+         <li class="dropdown">
+        <a href="/fete-du-jour.html" class="nav-link">Fête du Jour</a>
+        <div class="dropdown-content">
+          <a href="/fete-et-saints-de-janvier.html">Fêtes et Saints de Janvier</a>
+          <a href="/fete-et-saints-de-fevrier.html">Fêtes et Saints de Février</a>
+          <a href="/fete-et-saints-de-mars.html">Fêtes et Saints de Mars</a>
+          <a href="/fete-et-saints-d-avril.html">Fêtes et Saints d'Avril</a>
+          <a href="/fete-et-saints-de-mai.html">Fete et saints de Mai</a>
+          <a href="/fete-et-saints-de-juin.html">Fete et saints de juin</a>
+          <a href="/fete-et-saints-de-juillet.html">Fete et saints de Juillet</a>
+          <a href="/fete-et-saints-de-octobre.html">Fete et saints de octobre</a>
+          <a href="fete-et-saints-de-septembre.html">Fete et saints de Septembre</a>
+          <a href="/fete-et-saints-de-novembre.html">Fete et saints de Novembre</a>
+          <a href="/fete-et-saints-de-decembre.html">Fete et saints de Decembre</a>
+        </div>
+        
+        <li class="dropdown">
+        <a href="/politique-de-confidentialite.html" class="nav-link">Politique de Confidentialité</a>
+        <div class="dropdown-content">
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </div>
+    </ul>
+  </nav>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6853916710171263"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6853916710171263"
+     data-ad-slot="2315431246"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+  <main class="main">
+    <div class="card">
+      <h2>Jours Fériés et Dates Importantes en France 2025</h2>
+      <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-primary);">
+        Les jours fériés officiels et les célébrations les plus communs de France en 2025 sont mentionnés ci-dessous.
+      </p>
+      
+      <ul class="holidays-list" id="holidays-2025">
+        <!-- Holidays will be dynamically loaded here -->
+      </ul>
+    </div>
+<div class="card">
+      <h3>Autres mois de l'année</h3>
+      <ul class="months-list" style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px;">
+        <li><a href="/fete-et-saints-de-janvier.html" class="nav-link" style="text-align: center; display: block;">Janvier</a></li>
+        <li><a href="/fete-et-saints-de-fevrier.html" class="nav-link" style="text-align: center; display: block;">Février</a></li>
+        <li><a href="/fete-et-saints-de-mars.html" class="nav-link" style="text-align: center; display: block;">Mars</a></li>
+        <li><a href="/fete-et-saints-d-avril.html" class="nav-link" style="text-align: center; display: block;">Avril</a></li>
+        <li><a href="/calendrier/mai-2025.html" class="nav-link" style="text-align: center; display: block;">Mai</a></li>
+        <li><a href="/fete-et-saints-de-juin.html" class="nav-link" style="text-align: center; display: block;">Juin</a></li>
+        <li><a href="fete-et-saints-de-juillet.html" class="nav-link" style="text-align: center; display: block;">Juillet</a></li>
+        <li><a href="/calendrier/aout-2025.html" class="nav-link" style="text-align: center; display: block;">Août</a></li>
+        <li><a href="/calendrier/septembre-2025.html" class="nav-link" style="text-align: center; display: block;">Septembre</a></li>
+        <li><a href="/calendrier/octobre-2025.html" class="nav-link" style="text-align: center; display: block;">Octobre</a></li>
+        <li><a href="/calendrier/novembre-2025.html" class="nav-link" style="text-align: center; display: block;">Novembre</a></li>
+        <li><a href="/calendrier/decembre-2025.html" class="nav-link" style="text-align: center; display: block;">Décembre</a></li>
+      </ul>
+    </div>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6853916710171263"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6853916710171263"
+     data-ad-slot="2315431246"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+    <div class="card">
+      <h3>Comprendre les Jours Fériés et Célébrations en France</h3>
+      <p>Cette page répertorie les jours fériés et les dates importantes en France, qui marquent des événements religieux, nationaux ou civiques. Ces jours spéciaux permettent de faire une pause et constituent des moments privilégiés pour la célébration, le repos ou les voyages.</p><br>
+      <p>Notre calendrier français compte 11 jours fériés. Certains sont importants, comme le jour de l'An et la fête du travail, tandis que d'autres, comme Pâques et l'Ascension, sont des jours fériés permanents. Les dates de ces jours changent chaque année en fonction du calendrier lunaire. Si vous utilisez notre calendrier, vous découvrirez facilement le calendrier spécifique des jours fériés de cette année, ce qui vous aidera à mieux planifier vos vacances et vos activités.</p><br>
+
+      <h3>Pourquoi est-il important de connaître les jours fériés et les dates importantes ?</h3>
+      <ul>
+        <li><strong>Planification des congés :</strong> Identifier les éventuels congés à long terme et les jours fériés.</li>
+        <li><strong>Organisation professionnelle :</strong> Identifiez facilement les interruptions pour affaires personnelles et projets majeurs.</li>
+        <li><strong>Événements familiaux :</strong> Coordonnez les événements familiaux ou les célébrations nationales.</li>
+        <li><strong>Tourisme :</strong> Utile pour les voyageurs qui souhaitent éviter ou apprécier les festivals locaux</li>
+        <li><strong>Culture générale :</strong> Comprendre l'histoire et les traditions françaises.</li>
+      </ul><br>
+      <p>En utilisant notre calendrier, vous pouvez profiter des jours importants de l'année et d'une grande opportunité de gestion du temps, ce qui vous aidera grandement à maîtriser vos problèmes pour l'année à ve.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Date aujourd'hui. Tous droits réservés.</p>
+  </footer>
+
+  <button class="dark-mode-toggle" id="darkModeToggle">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75zM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0zm11.394 5.834a.75.75 0 0 1-.082 1.06l-1.591 1.591a.75.75 0 1 1-1.06-1.06l1.591-1.591a.75.75 0 0 1 1.06.082z"/>
+    </svg>
+  </button>
+
+  <script>
+    function getFrenchHolidaysAndDates(year) {
+      const { DateTime } = luxon;
+
+      // This is a common algorithm for Gregorian Easter
+      function getEasterDate(yr) {
+        const a = yr % 19;
+        const b = Math.floor(yr / 100);
+        const c = yr % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31);
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return DateTime.local(yr, month, day);
+      }
+
+      const easter = getEasterDate(year);
+      
+      const allDates = [
+        { name: "Jour de l'An", date: DateTime.local(year, 1, 1), reason: "Début de la nouvelle année civile." },
+        { name: "Épiphanie", date: DateTime.local(year, 1, 6), reason: "Fête chrétienne commémorant la visite des Rois Mages. (Non-férié)" },
+        { name: "Saint-Valentin", date: DateTime.local(year, 2, 14), reason: "Fête des amoureux. (Non-férié)" },
+        { name: "Mardi Gras", date: DateTime.local(year, 3, 4), reason: "Dernier jour avant le Carême, souvent célébré par des carnavals. (Non-férié)" },
+        { name: "Pâques", date: easter, reason: "Célébration de la résurrection de Jésus. (Dimanche férié)" },
+        { name: "Lundi de Pâques", date: easter.plus({ days: 1 }), reason: "Lendemain de Pâques, jour férié." },
+        { name: "Fête du Travail", date: DateTime.local(year, 5, 1), reason: "Journée internationale des travailleurs, jour férié." },
+        { name: "Victoire 1945", date: DateTime.local(year, 5, 8), reason: "Commémoration de la fin de la Seconde Guerre Mondiale en Europe, jour férié." },
+        { name: "Ascension", date: easter.plus({ days: 39 }), reason: "Célébration chrétienne de l'Ascension de Jésus, jour férié." },
+        { name: "Pentecôte", date: easter.plus({ days: 49 }), reason: "Fête chrétienne célébrant la descente du Saint-Esprit. (Dimanche férié)" },
+        { name: "Lundi de Pentecôte", date: easter.plus({ days: 50 }), reason: "Lendemain de Pentecôte, jour férié (Journée de Solidarité)." },
+        { name: "Fête Nationale (Bastille)", date: DateTime.local(year, 7, 14), reason: "Commémoration de la prise de la Bastille." },
+        { name: "Assomption", date: DateTime.local(year, 8, 15), reason: "Célébration chrétienne de l'Assomption de Marie." },
+        { name: "Toussaint", date: DateTime.local(year, 11, 1), reason: "Fête catholique en l'honneur de tous les saints." },
+        { name: "Armistice 1918", date: DateTime.local(year, 11, 11), reason: "Commémoration de la fin de la Première Guerre Mondiale." },
+        { name: "Noël", date: DateTime.local(year, 12, 25), reason: "Célébration chrétienne de la naissance de Jésus-Christ." },
+        { name: "Saint Étienne (Alsace-Moselle uniquement)", date: DateTime.local(year, 12, 26), reason: "Lendemain de Noël (Jour férié local)." }
+      ];
+
+      // Filter out 'Dimanche de Pâques' and 'Dimanche de Pentecôte' if they are simply a reiteration of Pâques/Pentecôte itself
+      // This is implicit if we only list the actual holiday event once for the given date.
+      // If the user wants separate entries for the Sunday, we can keep them as distinct objects.
+      
+      // Let's ensure no duplicate date entries based on the request's exact wording.
+      // The prompt lists both "Pâques" and "Dimanche de Pâques" on the same day.
+      // We'll keep them distinct if the name differs, otherwise consolidate if it's redundant.
+      // For now, let's just sort and display what's provided, as the prompt's list includes them.
+
+      return allDates.sort((a, b) => a.date.toMillis() - b.date.toMillis()); // Sort by date
+    }
+
+    function displayHolidaysAndImportantDates() {
+      const dates = getFrenchHolidaysAndDates(2025); // Hardcode 2025 as per instruction
+      const holidaysListElement = document.getElementById('holidays-2025');
+      holidaysListElement.innerHTML = dates.map(item => `
+        <li>
+          <span class="holiday-name">${item.name}</span>
+          <span class="holiday-date">${item.date.setLocale('fr').toFormat('dd MMMM')} (${item.date.setLocale('fr').toFormat('EEEE')})</span>
+          <span class="holiday-reason">${item.reason}</span>
+        </li>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      displayHolidaysAndImportantDates();
+    });
+
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-list').classList.toggle('active');
+    });
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

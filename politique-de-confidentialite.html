@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <base href="https://dateaujourdhui.net/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politique de Confidentialité - Date aujourd'hui | Protection de vos Données</title>
+  <meta name="description" content="Découvrez notre politique de confidentialité complète pour comprendre comment nous protégeons vos données personnelles et garantissons votre anonymat sur Date aujourd'hui.">
+  <meta name="keywords" content="politique de confidentialité, données personnelles, protection des données, Date aujourd'hui, GDPR, sécurité des données, vie privée">
+  <link rel="canonical" href="https://dateaujourdhui.net/politique-de-confidentialite.html">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Politique de Confidentialité",
+      "description": "Comprenez nos pratiques en matière de protection des données et de confidentialité sur Date aujourd'hui.",
+      "url": "https://dateaujourdhui.net/politique-de-confidentialite.html"
+    }
+  </script>
+  <style>
+    :root {
+      --primary: #1a237e;     /* Deeper blue */
+      --secondary: #3f51b5;   /* Rich indigo */
+      --accent: #ff4081;      /* Vibrant pink */
+      --light: #f5f5f5;       /* Lighter gray */
+  
+      /* Add new color variables */
+      --gradient-start: #1a237e;
+      --gradient-end: #3f51b5;
+      --text-primary: #2c3e50;
+      --card-shadow: rgba(0,0,0,0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--primary);
+      background-color: var(--light);
+    }
+
+    /* Header & Logo */
+    .header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      padding: 1rem;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: flex-start;
+    }
+
+    .logo svg {
+      width: 40px;
+      height: 40px;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Navigation */
+    .nav {
+      background: var(--light);
+      padding: 1rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr; 
+      gap: 2rem;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px var(--card-shadow);
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background: #121212;
+      color: #fafafa;
+    }
+
+    body.dark-mode .card {
+      background: #1e1e1e;
+      color: #fafafa;
+    }
+
+    body.dark-mode .nav {
+      background: #1e1e1e;
+    }
+
+    body.dark-mode .nav-link {
+      color: #ffffff;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-list {
+        display: none;
+        flex-direction: column;
+      }
+
+      .nav-list.active {
+        display: flex;
+      }
+
+      .header {
+        justify-content: space-between;
+        padding-right: 4rem;
+      }
+      .logo {
+        flex-grow: 1;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="70" y2="50" stroke="white" stroke-width="5"/>
+      </svg>
+      <h1>Date aujourd'hui</h1>
+    </div>
+    <button class="menu-toggle">&#x2630;</button>
+  </header>
+
+  <nav class="nav">
+    <ul class="nav-list">
+      <li><a href="/" class="nav-link">Accueil</a></li>
+       <li><a href="/date-hier.html" class="nav-link">Date d'hier</a></li>
+       <li><a href="#" class="nav-link">Calculateur</a></li>
+       <li><a href="/fete-du-jour.html" class="nav-link">Fête du Jour</a></li>
+      <li><a href="/politique-de-confidentialite.html" class="nav-link">Politique de Confidentialité</a></li>
+    </ul>
+  </nav>
+<script async="async" data-cfasync="false" src="//pl27053625.profitableratecpm.com/ca03ee985a4d78f1900494d73855f71b/invoke.js"></script>
+<div id="container-ca03ee985a4d78f1900494d73855f71b"></div>
+  <main class="main">
+    <div class="card">
+      <h2>Politique de Confidentialité de Date Aujourd'hui</h2>
+      <p>Bienvenue sur Date Aujourd'hui. Nous nous engageons à protéger votre vie privée et vos données personnelles. Cette politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre site web.</p>
+
+      <h3>1. Collecte des Informations</h3>
+      <p>Nous ne collectons pas de données personnelles identifiables (telles que nom, adresse e-mail, numéro de téléphone) directement via notre site web, car notre service principal est la fourniture de la date et de l'heure actuelles, ainsi que des calculateurs basés sur le temps, qui ne nécessitent pas d'informations personnelles. Nous utilisons l'API de géolocalisation de votre navigateur pour obtenir votre position actuelle et afficher des informations météorologiques pertinentes. Cette information n'est ni stockée ni partagée par Date Aujourd'hui.</p>
+
+      <h3>2. Utilisation des Cookies</h3>
+      <p>Notre site web peut utiliser des cookies à des fins fonctionnelles (par exemple, pour la fonctionnalité du mode sombre) et pour améliorer l'expérience utilisateur. Les cookies sont de petits fichiers texte stockés sur votre appareil. Vous avez la possibilité de gérer ou de désactiver les cookies via les paramètres de votre navigateur. Veuillez noter que la désactivation des cookies pourrait affecter certaines fonctionnalités de notre site.</p>
+
+      <h3>3. Services Tiers</h3>
+      <p>Nous pouvons intégrer des services tiers (tels que des outils d'analyse de trafic web anonymes ou des régies publicitaires). Ces services peuvent collecter des informations non identifiables sur votre utilisation de notre site, conformément à leurs propres politiques de confidentialité. Nous n'avons aucun contrôle sur les cookies ou les technologies de suivi utilisés par ces tiers.</p>
+
+      <h3>4. Sécurité des Données</h3>
+      <p>Nous mettons en œuvre des mesures de sécurité appropriées pour protéger les informations contre l'accès non autorisé, l'altération, la divulgation ou la destruction. Étant donné que nous ne collectons pas de données personnelles sensibles, le risque est minimisé.</p>
+
+      <h3>5. Liens vers des Sites Tiers</h3>
+      <p>Notre site peut contenir des liens vers d'autres sites web. Nous ne sommes pas responsables des pratiques de confidentialité ou du contenu de ces sites tiers. Nous vous encourageons à consulter les politiques de confidentialité de chaque site que vous visitez.</p>
+
+      <h3>6. Modifications de cette Politique</h3>
+      <p>Nous pouvons mettre à jour cette politique de confidentialité de temps en temps. Toute modification sera publiée sur cette page avec une date de révision mise à jour. Nous vous encourageons à consulter régulièrement cette page pour rester informé de nos pratiques en matière de confidentialité.</p>
+
+      <h3>7. Contactez-Nous</h3>
+      <p>Si vous avez des questions concernant cette politique de confidentialité, vous pouvez nous contacter via la page de contact de notre site.</p>
+      <p><em>Dernière mise à jour : 31 mai 2025</em></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&#xA9; 2024 Date aujourd'hui. Tous droits réservés.</p>
+  </footer>
+
+  <button class="dark-mode-toggle" id="darkModeToggle">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75zM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0zm11.394 5.834a.75.75 0 0 1-.082 1.06l-1.591 1.591a.75.75 0 1 1-1.06-1.06l1.591-1.591a.75.75 0 0 1 1.06.082z"/>
+    </svg>
+  </button>
+
+  <script>
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-list').classList.toggle('active');
+    });
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

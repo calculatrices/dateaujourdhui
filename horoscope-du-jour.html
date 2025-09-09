@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-6853916710171263">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6853916710171263"
+     crossorigin="anonymous"></script>
+  <base href="https://dateaujourdhui.net/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horoscope du Jour - Découvrez votre horoscope quotidien | Date aujourd'hui</title>
+  <meta name="description" content="Consultez gratuitement votre horoscope du jour. Prédictions quotidiennes, amour, travail, humeur et conseils personnalisés pour chaque signe astrologique.">
+  <meta name="keywords" content="horoscope du jour, horoscope quotidien, astrologie, prédictions astrologiques, signe astrologique, amour, travail, humeur">
+  <link rel="canonical" href="https://dateaujourdhui.net/horoscope-du-jour.html">
+  <style>
+    :root {
+      --primary: #1a237e;
+      --secondary: #3f51b5;
+      --accent: #ff4081;
+      --light: #f5f5f5;
+      --gradient-start: #1a237e;
+      --gradient-end: #3f51b5;
+      --text-primary: #2c3e50;
+      --card-shadow: rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--primary);
+      background-color: var(--light);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      padding: 1rem;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: flex-start;
+    }
+
+    .logo svg {
+      width: 40px;
+      height: 40px;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .nav {
+      background: var(--light);
+      padding: 1rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px var(--card-shadow);
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .horoscope-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .horoscope-item {
+      background: var(--light);
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .horoscope-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .horoscope-item h3 {
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .horoscope-item p {
+      color: var(--text-primary);
+      font-size: 1rem;
+    }
+
+    .footer {
+      background: var(--primary);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    body.dark-mode {
+      background: #121212;
+      color: #fafafa;
+    }
+
+    body.dark-mode .card {
+      background: #1e1e1e;
+      color: #fafafa;
+    }
+
+    body.dark-mode .nav {
+      background: #1e1e1e;
+    }
+
+    body.dark-mode .nav-link {
+      color: #ffffff;
+    }
+
+    body.dark-mode .horoscope-item {
+      background: #2a2a2a;
+      color: #fafafa;
+    }
+
+    body.dark-mode .horoscope-item h3 {
+      color: var(--accent);
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: var(--primary);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--secondary);
+      color: white;
+      padding-left: 24px;
+    }
+
+    body.dark-mode .dropdown-content {
+      background: #2a2a2a;
+    }
+
+    body.dark-mode .dropdown-content a {
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-list {
+        display: none;
+        flex-direction: column;
+      }
+
+      .nav-list.active {
+        display: flex;
+      }
+
+      .header {
+        justify-content: space-between;
+        padding-right: 4rem;
+      }
+
+      .logo {
+        flex-grow: 1;
+        justify-content: center;
+      }
+
+      .horoscope-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.0.1/build/global/luxon.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5"/>
+        <line x1="50" y1="50" x2="70" y2="50" stroke="white" stroke-width="5"/>
+      </svg>
+      <h1>Date aujourd'hui</h1>
+    </div>
+    <button class="menu-toggle">&#x2630;</button>
+  </header>
+
+  <nav class="nav">
+    <ul class="nav-list">
+      <li><a href="/" class="nav-link">Accueil</a></li>
+      <li class="dropdown">
+        <a href="/date-hier.html" class="nav-link">Date d'hier</a>
+        <div class="dropdown-content">
+          <a href="/calendrier.html">Calendrier</a>
+          <a href="/date-hier.html">Date d'hier</a>
+          <a href="/date-demain.html">Date de demain</a>
+          <a href="/heure-actuelle.html">Heure actuelle</a>
+          <a href="/jours-restants-annee.html">Jours restants dans l'année</a>
+          <a href="/jours-de-la-semaine.html">Jours de la semaine</a>
+          <a href="/jours-dans-un-mois.html">Jours dans un mois</a>
+          <a href="/numero-de-semaine.html">Numéro de semaine</a>
+          <a href="/prochaine-annee-bissextile.html">Prochaine année bissextile</a>
+          <a href="/horoscope-du-jour.html">Horoscope du jour</a>
+        
+        </div>
+        <li class="dropdown">
+        <a href="#" class="nav-link">Calculateur</a>
+        <div class="dropdown-content">
+          <a href="/calculateur-de-date.html">Calculateur de date</a>
+          <a href="/difference-entre-deux-dates.html">Différence entre deux dates</a>
+          <a href="/calculateur-d-age.html">Calculateur d'âge</a>
+          <a href="/compte-a-rebours.html">Compte à rebours</a>
+        </div>
+        
+         <li class="dropdown">
+        <a href="/fete-du-jour.html" class="nav-link">Fête du Jour</a>
+        <div class="dropdown-content">
+          <a href="/fete-et-saints-de-janvier.html">Fêtes et Saints de Janvier</a>
+          <a href="/fete-et-saints-de-fevrier.html">Fêtes et Saints de Février</a>
+          <a href="/fete-et-saints-de-mars.html">Fêtes et Saints de Mars</a>
+          <a href="/fete-et-saints-d-avril.html">Fêtes et Saints d'Avril</a>
+          <a href="/fete-et-saints-de-mai.html">Fete et saints de Mai</a>
+          <a href="/fete-et-saints-de-juin.html">Fete et saints de juin</a>
+          <a href="/fete-et-saints-de-juillet.html">Fete et saints de Juillet</a>
+          <a href="/fete-et-saints-de-octobre.html">Fete et saints de octobre</a>
+          <a href="fete-et-saints-de-septembre.html">Fete et saints de Septembre</a>
+          <a href="/fete-et-saints-de-novembre.html">Fete et saints de Novembre</a>
+          <a href="/fete-et-saints-de-decembre.html">Fete et saints de Decembre</a>
+        </div>
+        
+        <li class="dropdown">
+        <a href="/politique-de-confidentialite.html" class="nav-link">Politique de Confidentialité</a>
+        <div class="dropdown-content">
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </div>
+    </ul>
+  </nav>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6853916710171263"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6853916710171263"
+     data-ad-slot="2315431246"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+  <main class="main">
+    <div class="card">
+      <h2>Horoscope du Jour</h2>
+      <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-primary);">
+        Consultez votre horoscope quotidien et découvrez ce que les astres vous réservent.
+      </p>
+
+      <div class="horoscope-container" id="horoscope-container">
+        <div class="horoscope-item">
+          <h3>Bélier</h3>
+          <p>Aujourd'hui, vous débordez d'énergie ! C'est le moment idéal pour démarrer de nouveaux projets ou relever des défis. Attention à ne pas être trop impulsif.</p>
+          <p><strong>Couleur:</strong> Rouge</p>
+          <p><strong>Compatibilité:</strong> Lion, Sagittaire</p>
+          <p><strong>Numéro de la Chance:</strong> 9</p>
+          <p><strong>Heure de la Chance:</strong> 14:00 - 16:00</p>
+          <p><strong>Mots clés:</strong> Énergie, Initiative, Audace</p>
+          <p><strong>Humeur:</strong> Enthousiaste</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Taureau</h3>
+          <p>Une journée propice à la stabilité et au confort. Concentrez-vous sur vos finances et vos relations proches. Évitez les dépenses impulsives.</p>
+          <p><strong>Couleur:</strong> Vert</p>
+          <p><strong>Compatibilité:</strong> Vierge, Capricorne</p>
+          <p><strong>Numéro de la Chance:</strong> 6</p>
+          <p><strong>Heure de la Chance:</strong> 10:00 - 12:00</p>
+          <p><strong>Mots clés:</strong> Stabilité, Persévérance, Confort</p>
+          <p><strong>Humeur:</strong> Paisible</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Gémeaux</h3>
+          <p>Votre curiosité est à son comble. C'est le moment d'apprendre de nouvelles choses et d'échanger avec votre entourage. Soyez ouvert aux nouvelles idées.</p>
+          <p><strong>Couleur:</strong> Jaune</p>
+          <p><strong>Compatibilité:</strong> Balance, Verseau</p>
+          <p><strong>Numéro de la Chance:</strong> 5</p>
+          <p><strong>Heure de la Chance:</strong> 15:00 - 17:00</p>
+          <p><strong>Mots clés:</strong> Communication, Adaptabilité, Curiosité</p>
+          <p><strong>Humeur:</strong> Amusée</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Cancer</h3>
+          <p>Une journée axée sur la famille et les émotions. Prenez du temps pour vos proches et exprimez vos sentiments. Écoutez votre intuition.</p>
+          <p><strong>Couleur:</strong> Argent</p>
+          <p><strong>Compatibilité:</strong> Scorpion, Poissons</p>
+          <p><strong>Numéro de la Chance:</strong> 2</p>
+          <p><strong>Heure de la Chance:</strong> 11:00 - 13:00</p>
+          <p><strong>Mots clés:</strong> Famille, Émotion, Intuition</p>
+          <p><strong>Humeur:</strong> Sensible</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Lion</h3>
+          <p>Brillez de mille feux aujourd'hui ! Votre charisme est au top. C'est une excellente journée pour prendre des initiatives et être sous les feux de la rampe.</p>
+          <p><strong>Couleur:</strong> Or</p>
+          <p><strong>Compatibilité:</strong> Bélier, Sagittaire</p>
+          <p><strong>Numéro de la Chance:</strong> 1</p>
+          <p><strong>Heure de la Chance:</strong> 18:00 - 20:00</p>
+          <p><strong>Mots clés:</strong> Charisme, Confiance, Créativité</p>
+          <p><strong>Humeur:</strong> Joyeuse</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Vierge</h3>
+          <p>Le sens du détail est votre allié. Organisez votre journée et prenez soin de votre bien-être. Évitez de vous surcharger de travail.</p>
+          <p><strong>Couleur:</strong> Bleu Marine</p>
+          <p><strong>Compatibilité:</strong> Taureau, Capricorne</p>
+          <p><strong>Numéro de la Chance:</strong> 8</p>
+          <p><strong>Heure de la Chance:</strong> 09:00 - 11:00</p>
+          <p><strong>Mots clés:</strong> Précision, Analyse, Santé</p>
+          <p><strong>Humeur:</strong> Réfléchie</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Balance</h3>
+          <p>Recherchez l'équilibre dans tous les aspects de votre vie. Les relations sont favorisées. N'hésitez pas à faire des compromis pour maintenir l'harmonie.</p>
+          <p><strong>Couleur:</strong> Rose</p>
+          <p><strong>Compatibilité:</strong> Gémeaux, Verseau</p>
+          <p><strong>Numéro de la Chance:</strong> 7</p>
+          <p><strong>Heure de la Chance:</strong> 16:00 - 18:00</p>
+          <p><strong>Mots clés:</strong> Harmonie, Justice, Relations</p>
+          <p><strong>Humeur:</strong> Équilibrée</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Scorpion</h3>
+          <p>Une journée intense vous attend. Plongez au cœur des sujets qui vous passionnent. Écoutez votre intuition et méfiez-vous des secrets.</p>
+          <p><strong>Couleur:</strong> Noir</p>
+          <p><strong>Compatibilité:</strong> Cancer, Poissons</p>
+          <p><strong>Numéro de la Chance:</strong> 4</p>
+          <p><strong>Heure de la Chance:</strong> 21:00 - 23:00</p>
+          <p><strong>Mots clés:</strong> Passion, Transformation, Mystère</p>
+          <p><strong>Humeur:</strong> Intense</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Sagittaire</h3>
+          <p>L'aventure vous appelle ! Élargissez vos horizons, que ce soit par l'apprentissage ou les voyages. Restez optimiste et ouvert aux nouvelles expériences.</p>
+          <p><strong>Couleur:</strong> Violet</p>
+          <p><strong>Compatibilité:</strong> Bélier, Lion</p>
+          <p><strong>Numéro de la Chance:</strong> 3</p>
+          <p><strong>Heure de la Chance:</strong> 13:00 - 15:00</p>
+          <p><strong>Mots clés:</strong> Aventure, Liberté, Optimisme</p>
+          <p><strong>Humeur:</strong> Joyeuse</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Capricorne</h3>
+          <p>La persévérance est la clé de votre succès aujourd'hui. Concentrez-vous sur vos objectifs à long terme. La discipline vous mènera loin.</p>
+          <p><strong>Couleur:</strong> Marron</p>
+          <p><strong>Compatibilité:</strong> Taureau, Vierge</p>
+          <p><strong>Numéro de la Chance:</strong> 8</p>
+          <p><strong>Heure de la Chance:</strong> 07:00 - 09:00</p>
+          <p><strong>Mots clés:</strong> Ambition, Discipline, Réussite</p>
+          <p><strong>Humeur:</strong> Sérieuse</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Verseau</h3>
+          <p>Votre esprit innovant est en pleine effervescence. Partagez vos idées uniques et connectez-vous avec des personnes qui partagent vos valeurs. Soyez original.</p>
+          <p><strong>Couleur:</strong> Bleu Électrique</p>
+          <p><strong>Compatibilité:</strong> Gémeaux, Balance</p>
+          <p><strong>Numéro de la Chance:</strong> 4</p>
+          <p><strong>Heure de la Chance:</strong> 19:00 - 21:00</p>
+          <p><strong>Mots clés:</strong> Innovation, Amitié, Originalité</p>
+          <p><strong>Humeur:</strong> Créative</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+        <div class="horoscope-item">
+          <h3>Poissons</h3>
+          <p>Laissez-vous guider par votre intuition et votre compassion. C'est une journée propice à l'art et à la spiritualité. Aidez ceux qui vous entourent.</p>
+          <p><strong>Couleur:</strong> Vert Mer</p>
+          <p><strong>Compatibilité:</strong> Cancer, Scorpion</p>
+          <p><strong>Numéro de la Chance:</strong> 3</p>
+          <p><strong>Heure de la Chance:</strong> 20:00 - 22:00</p>
+          <p><strong>Mots clés:</strong> Intuition, Compassion, Rêve</p>
+          <p><strong>Humeur:</strong> Rêveuse</p>
+          <p><strong>Date:</strong> (Date du jour)</p>
+        </div>
+      </div>
+    </div>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6853916710171263"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6853916710171263"
+     data-ad-slot="2315431246"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+    <div class="card">
+      <h3>À propos de l'Horoscope du Jour</h3>
+      <p>
+        Notre calculateur d'horoscope vous donne un aperçu de vos influences astrologiques quotidiennes. Grâce à elle, vous pouvez facilement obtenir des prédictions et des conseils basés sur l'astrologie qui vous aideront à gérer votre journée.</p><br>
+      <p>Qu'il s'agisse d'une tâche importante ou de vos mensurations générales, les horoscopes peuvent vous fournir des informations précieuses. Il est important de se rappeler que ces prédictions doivent être prises avec un grain de saleté et ne doivent pas trop influencer vos décisions.
+      </p>
+      <h3>Les Signes Astrologiques :</h3>
+      <ul>
+        <li>Bélier</li>
+        <li>Taureau</li>
+        <li>Gémeaux</li>
+        <li>Cancer</li>
+        <li>Lion</li>
+        <li>Vierge</li>
+        <li>Balance</li>
+        <li>Scorpion</li>
+        <li>Sagittaire</li>
+        <li>Capricorne</li>
+        <li>Verseau</li>
+        <li>Poissons</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Date aujourd'hui. Tous droits réservés.</p>
+  </footer>
+
+  <button class="dark-mode-toggle" id="darkModeToggle">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75zM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0zm11.394 5.834a.75.75 0 0 1-.082 1.06l-1.591 1.591a.75.75 0 1 1-1.06-1.06l1.591-1.591a.75.75 0 0 1 1.06.082z"/>
+    </svg>
+  </button>
+
+  <script>
+    // Function to get the time until the next midnight in milliseconds
+    function getTimeUntilMidnight() {
+      const now = new Date();
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0); // Set to next midnight
+      return midnight.getTime() - now.getTime();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Get the current date and format it for display
+      const today = new Date();
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      const formattedDate = today.toLocaleDateString('fr-FR', options);
+
+      // Update the date in all horoscope items
+      document.querySelectorAll('.horoscope-item p strong').forEach(strongElement => {
+        if (strongElement.textContent.startsWith('Date:')) {
+          strongElement.textContent = `Date: ${formattedDate}`;
+        }
+      });
+
+      // Schedule the next update at midnight (to update the date string)
+      setTimeout(() => {
+        // Reload the page to update the date at midnight
+        location.reload(); 
+        // Set up a daily interval for subsequent reloads (if page is kept open)
+        setInterval(() => location.reload(), 24 * 60 * 60 * 1000); // 24 hours in milliseconds
+      }, getTimeUntilMidnight());
+    });
+
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-list').classList.toggle('active');
+    });
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif; /* Using Arial or similar for a clean look */
+    background-color: #f0f0f0; /* Light grey background similar to the target site */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333; /* Dark grey text for readability */
+    overflow: hidden; /* Prevent scrollbars if content is slightly larger */
+}
+
+.container {
+    text-align: center;
+}
+
+.date-part, .time-part {
+    margin: 0.2em 0;
+}
+
+#dayOfWeek {
+    font-size: 2em; /* Larger size for the day of the week */
+    font-weight: bold;
+    text-transform: capitalize; /* Ensure the first letter is capitalized */
+}
+
+.date-parts {
+    font-size: 1.5em; /* Slightly smaller for month, day, year */
+    margin-bottom: 1em; /* Add some space below date parts */
+}
+
+#time {
+    font-size: 4em; /* Significantly larger for the time */
+    font-weight: bold;
+    letter-spacing: 0.05em; /* Small spacing between digits */
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    #dayOfWeek {
+        font-size: 1.5em;
+    }
+    .date-parts {
+        font-size: 1.2em;
+    }
+    #time {
+        font-size: 3em;
+    }
+}
